@@ -1,51 +1,65 @@
 # FlavorFusion
 
-Welcome to FlavorFusion! This project is a modern and user-friendly restaurant website designed to provide a seamless dining experience for our customers. The site includes menus, reservations, contact information, and more.
+Welcome to FlavorFusion! This project is a modern and user-friendly restaurant website designed to provide a seamless dining experience for our customers. The site includes a searchable menu, featured dishes, reservations information and contact details.
 
 ## Features
 
 - **Responsive Design**: Ensures the website looks great on all devices.
-- **Interactive Menu**: Browse through our delicious offerings with detailed descriptions and images.
-- **Online Reservations**: Easily book a table through our integrated reservation system.
+- **Interactive Menu**: Browse our delicious offerings with detailed descriptions and prices.
+- **Menu Search, Filter and Sort**: Find dishes by name, filter by category (Starters, Mains, Desserts, Drinks) and sort by featured, price or name, with an empty state when nothing matches.
+- **Featured Dishes**: A showcase of the house favourites on the home page.
+- **Online Reservations**: Book a table through our integrated reservation system.
 - **Contact Information**: Find our location, phone number, and contact form for inquiries.
 - **Customer Reviews**: Read feedback from our satisfied customers.
 
 ## Technologies Used
 
-- **HTML5**: Structure of the website.
-- **CSS3**: Styling and layout.
-- **JavaScript**: Interactive features and functionality.
-- **Bootstrap**: Responsive design framework.
-- **PHP**: Server-side scripting for handling reservations and contact forms.
-- **MySQL**: Database for storing reservation and contact information.
+- **React 18**: UI components and state.
+- **Vite**: Development server and build tool.
+- **React Router**: Client-side routing.
+- **JavaScript (ES Modules)**: Interactive features and functionality.
+- **CSS**: Styling and layout.
 
 ## Installation
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/yourusername/FlavorFusion.git
+   git clone https://github.com/kaziMuntasirRahman/flavor-fusion.git
    ```
 2. **Navigate to the Project Directory**:
    ```bash
-   cd FlavorFusion
+   cd flavor-fusion
    ```
-3. **Set Up the Database**:
-   - Import the `database.sql` file into your MySQL database.
-   - Update the database configuration in `config.php`.
+3. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
 
-4. **Run the Server**:
-   - For local development, you can use XAMPP, WAMP, or any preferred local server environment.
-   - Place the project files in the server's root directory (e.g., `htdocs` for XAMPP).
+4. **Run the Development Server**:
+   ```bash
+   npm run dev
+   ```
 
 5. **Open in Browser**:
-   - Navigate to `http://localhost/FlavorFusion` in your web browser.
+   - Navigate to the local URL shown in the terminal (usually `http://localhost:5173`).
+
+6. **Build for Production**:
+   ```bash
+   npm run build
+   ```
 
 ## Usage
 
 - **Home Page**: Browse the welcome message and featured dishes.
-- **Menu**: Explore our diverse menu with categories and detailed descriptions.
+- **Menu**: Explore our diverse menu, search by dish name, filter by category and sort by price or name.
 - **Reservations**: Book a table by selecting the date, time, and number of guests.
 - **Contact**: Reach out to us through the contact form or find our contact details.
+
+## Project Structure
+
+- `src/App.jsx` — Home page: header, hero, featured dishes, searchable menu, reservation call-to-action and footer.
+- `src/main.jsx` — App entry point and router setup.
+- `src/index.css` — Base styles.
 
 ## Contributing
 
