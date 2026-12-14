@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.0 — 2026-12-14
+
+### Added
+- Order list: "Add to Order" button on every dish card (featured and menu), with the order saved in localStorage so it survives a reload.
+- Your Order section with quantity + / - controls (dropping to zero removes the dish), per-dish subtotal, order total, clear-order button and an empty state; the header shows the item count.
+
 ## v0.1.0 — 2026-12-04
 
 ### Added

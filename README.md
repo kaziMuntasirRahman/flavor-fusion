@@ -8,6 +8,7 @@ Welcome to FlavorFusion! This project is a modern and user-friendly restaurant w
 - **Interactive Menu**: Browse our delicious offerings with detailed descriptions and prices.
 - **Menu Search, Filter and Sort**: Find dishes by name, filter by category (Starters, Mains, Desserts, Drinks) and sort by featured, price or name, with an empty state when nothing matches.
 - **Featured Dishes**: A showcase of the house favourites on the home page.
+- **Order List**: Add dishes to your order from any dish card, change quantities with + / -, see the total, or clear the order. Your order is saved in the browser (localStorage), so it is still there after a reload. The header shows how many items you have.
 - **Online Reservations**: Book a table through our integrated reservation system.
 - **Contact Information**: Find our location, phone number, and contact form for inquiries.
 - **Customer Reviews**: Read feedback from our satisfied customers.
@@ -52,6 +53,7 @@ Welcome to FlavorFusion! This project is a modern and user-friendly restaurant w
 
 - **Home Page**: Browse the welcome message and featured dishes.
 - **Menu**: Explore our diverse menu, search by dish name, filter by category and sort by price or name.
+- **Your Order**: Use "Add to Order" on a dish, then check the Your Order section for quantities and the total.
 - **Reservations**: Book a table by selecting the date, time, and number of guests.
 - **Contact**: Reach out to us through the contact form or find our contact details.
 
