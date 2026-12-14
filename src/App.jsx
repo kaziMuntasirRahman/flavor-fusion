@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 const dishes = [
   { id: 1, name: 'Tomato Bruschetta', description: 'Grilled bread topped with fresh tomatoes, basil and garlic.', price: 6.5, category: 'Starters', featured: false },
@@ -42,12 +42,13 @@ const styles = {
   select: { padding: '0.6rem 0.75rem', borderRadius: '8px', border: '1px solid #d6d3d1', fontSize: '1rem', fontFamily: 'inherit', backgroundColor: '#fff' },
   filterButton: { padding: '0.6rem 0.9rem', borderRadius: '999px', border: '1px solid #d6d3d1', backgroundColor: '#fff', fontSize: '0.95rem', fontFamily: 'inherit', cursor: 'pointer' },
   filterButtonActive: { padding: '0.6rem 0.9rem', borderRadius: '999px', border: '1px solid #7c2d12', backgroundColor: '#7c2d12', color: '#fff', fontSize: '0.95rem', fontFamily: 'inherit', cursor: 'pointer' },
+  addButton: { padding: '0.45rem 0.8rem', borderRadius: '999px', border: '1px solid #7c2d12', backgroundColor: '#7c2d12', color: '#fff', fontSize: '0.9rem', fontFamily: 'inherit', cursor: 'pointer' },
   emptyState: { textAlign: 'center', padding: '2rem', color: '#57534e', border: '1px dashed #d6d3d1', borderRadius: '12px' },
   cta: { padding: '3rem 2rem', textAlign: 'center', backgroundColor: '#7c2d12', color: '#fff' },
   footer: { padding: '1.5rem 2rem', textAlign: 'center', color: '#78716c', fontSize: '0.9rem' },
 }
 
-function DishCard({ dish }) {
+function DishCard({ dish, onAdd }) {
   return (
     <article style={styles.card}>
       <h3 style={styles.cardTitle}>{dish.name}</h3>
@@ -56,6 +57,9 @@ function DishCard({ dish }) {
         <span style={styles.price}>${dish.price.toFixed(2)}</span>
         <span style={styles.tag}>{dish.category}</span>
       </div>
+      <button type="button" style={{ ...styles.addButton, marginTop: '0.75rem' }} onClick={() => onAdd(dish)}>
+        Add to Order
+      </button>
     </article>
   )
 }
@@ -64,6 +68,28 @@ export default function App() {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('All')
   const [sort, setSort] = useState('featured')
+  const [order, setOrder] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('flavor-fusion-order') || '[]')
+      return Array.isArray(saved) ? saved.filter((item) => dishes.some((dish) => dish.id === item.id)) : []
+    } catch {
+      return []
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem('flavor-fusion-order', JSON.stringify(order))
+  }, [order])
+
+  const addToOrder = (dish) => {
+    setOrder((current) => {
+      const existing = current.find((item) => item.id === dish.id)
+      if (existing) {
+        return current.map((item) => (item.id === dish.id ? { ...item, quantity: item.quantity + 1 } : item))
+      }
+      return [...current, { id: dish.id, quantity: 1 }]
+    })
+  }
 
   const visibleDishes = useMemo(() => {
     const query = search.trim().toLowerCase()
@@ -106,7 +132,7 @@ export default function App() {
         <h2 style={styles.sectionTitle}>Featured Dishes</h2>
         <div style={styles.grid}>
           {featuredDishes.map((dish) => (
-            <DishCard key={dish.id} dish={dish} />
+            <DishCard key={dish.id} dish={dish} onAdd={addToOrder} />
           ))}
         </div>
       </section>
@@ -153,7 +179,7 @@ export default function App() {
         ) : (
           <div style={styles.grid}>
             {visibleDishes.map((dish) => (
-              <DishCard key={dish.id} dish={dish} />
+              <DishCard key={dish.id} dish={dish} onAdd={addToOrder} />
             ))}
           </div>
         )}
