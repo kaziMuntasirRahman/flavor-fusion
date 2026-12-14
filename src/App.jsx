@@ -44,6 +44,9 @@ const styles = {
   filterButtonActive: { padding: '0.6rem 0.9rem', borderRadius: '999px', border: '1px solid #7c2d12', backgroundColor: '#7c2d12', color: '#fff', fontSize: '0.95rem', fontFamily: 'inherit', cursor: 'pointer' },
   addButton: { padding: '0.45rem 0.8rem', borderRadius: '999px', border: '1px solid #7c2d12', backgroundColor: '#7c2d12', color: '#fff', fontSize: '0.9rem', fontFamily: 'inherit', cursor: 'pointer' },
   emptyState: { textAlign: 'center', padding: '2rem', color: '#57534e', border: '1px dashed #d6d3d1', borderRadius: '12px' },
+  orderRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', padding: '0.75rem 0', borderBottom: '1px solid #e7e5e4' },
+  qtyButton: { width: '2rem', height: '2rem', borderRadius: '999px', border: '1px solid #d6d3d1', backgroundColor: '#fff', fontSize: '1rem', fontFamily: 'inherit', cursor: 'pointer' },
+  textButton: { padding: '0.45rem 0.8rem', borderRadius: '999px', border: '1px solid #d6d3d1', backgroundColor: '#fff', fontSize: '0.9rem', fontFamily: 'inherit', cursor: 'pointer' },
   cta: { padding: '3rem 2rem', textAlign: 'center', backgroundColor: '#7c2d12', color: '#fff' },
   footer: { padding: '1.5rem 2rem', textAlign: 'center', color: '#78716c', fontSize: '0.9rem' },
 }
@@ -109,6 +112,20 @@ export default function App() {
     })
   }, [search, category, sort])
 
+  const changeQuantity = (id, delta) => {
+    setOrder((current) =>
+      current
+        .map((item) => (item.id === id ? { ...item, quantity: item.quantity + delta } : item))
+        .filter((item) => item.quantity > 0),
+    )
+  }
+
+  const orderLines = order
+    .map((item) => ({ dish: dishes.find((dish) => dish.id === item.id), quantity: item.quantity }))
+    .filter((line) => line.dish)
+  const orderCount = orderLines.reduce((sum, line) => sum + line.quantity, 0)
+  const orderTotal = orderLines.reduce((sum, line) => sum + line.dish.price * line.quantity, 0)
+
   const featuredDishes = dishes.filter((dish) => dish.featured)
 
   return (
@@ -119,6 +136,7 @@ export default function App() {
           <a style={styles.navLink} href="#menu">Menu</a>
           <a style={styles.navLink} href="#featured">Featured</a>
           <a style={styles.navLink} href="#visit">Visit Us</a>
+          <a style={styles.navLink} href="#order">Order ({orderCount})</a>
         </nav>
       </header>
 
@@ -182,6 +200,35 @@ export default function App() {
               <DishCard key={dish.id} dish={dish} onAdd={addToOrder} />
             ))}
           </div>
+        )}
+      </section>
+
+      <section id="order" style={styles.section}>
+        <h2 style={styles.sectionTitle}>Your Order</h2>
+        {orderLines.length === 0 ? (
+          <p style={styles.emptyState}>Your order is empty. Add a dish from the menu above.</p>
+        ) : (
+          <>
+            {orderLines.map(({ dish, quantity }) => (
+              <div key={dish.id} style={styles.orderRow}>
+                <div>
+                  <strong>{dish.name}</strong>
+                  <div style={{ color: '#57534e' }}>${dish.price.toFixed(2)} each</div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <button type="button" style={styles.qtyButton} onClick={() => changeQuantity(dish.id, -1)} aria-label={`Remove one ${dish.name}`}>-</button>
+                  <span>{quantity}</span>
+                  <button type="button" style={styles.qtyButton} onClick={() => changeQuantity(dish.id, 1)} aria-label={`Add one ${dish.name}`}>+</button>
+                </div>
+                <strong>${(dish.price * quantity).toFixed(2)}</strong>
+              </div>
+            ))}
+            <div style={{ ...styles.orderRow, borderBottom: 'none' }}>
+              <strong>Total</strong>
+              <strong>${orderTotal.toFixed(2)}</strong>
+            </div>
+            <button type="button" style={styles.textButton} onClick={() => setOrder([])}>Clear Order</button>
+          </>
         )}
       </section>
 
