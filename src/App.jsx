@@ -71,6 +71,7 @@ export default function App() {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('All')
   const [sort, setSort] = useState('featured')
+  const [maxPrice, setMaxPrice] = useState('any')
   const [order, setOrder] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('flavor-fusion-order') || '[]')
@@ -102,7 +103,8 @@ export default function App() {
         dish.name.toLowerCase().includes(query) ||
         dish.description.toLowerCase().includes(query)
       const matchesCategory = category === 'All' || dish.category === category
-      return matchesQuery && matchesCategory
+      const matchesPrice = maxPrice === 'any' || dish.price <= Number(maxPrice)
+      return matchesQuery && matchesCategory && matchesPrice
     })
     return [...filtered].sort((a, b) => {
       if (sort === 'price-asc') return a.price - b.price
@@ -110,7 +112,15 @@ export default function App() {
       if (sort === 'name') return a.name.localeCompare(b.name)
       return Number(b.featured) - Number(a.featured)
     })
-  }, [search, category, sort])
+  }, [search, category, sort, maxPrice])
+
+  const hasActiveFilters = search.trim() !== '' || category !== 'All' || maxPrice !== 'any'
+
+  const clearFilters = () => {
+    setSearch('')
+    setCategory('All')
+    setMaxPrice('any')
+  }
 
   const changeQuantity = (id, delta) => {
     setOrder((current) =>
@@ -177,6 +187,17 @@ export default function App() {
             <option value="price-desc">Price: high to low</option>
             <option value="name">Name: A to Z</option>
           </select>
+          <select
+            style={styles.select}
+            value={maxPrice}
+            onChange={(event) => setMaxPrice(event.target.value)}
+            aria-label="Maximum price"
+          >
+            <option value="any">Any price</option>
+            <option value="5">Up to $5</option>
+            <option value="10">Up to $10</option>
+            <option value="15">Up to $15</option>
+          </select>
         </div>
         <div style={styles.controls}>
           {categories.map((item) => (
@@ -190,9 +211,19 @@ export default function App() {
             </button>
           ))}
         </div>
+        <div style={styles.controls}>
+          <span>
+            {visibleDishes.length} {visibleDishes.length === 1 ? 'dish' : 'dishes'} found
+          </span>
+          {hasActiveFilters && (
+            <button type="button" style={styles.textButton} onClick={clearFilters}>
+              Clear filters
+            </button>
+          )}
+        </div>
         {visibleDishes.length === 0 ? (
           <p style={styles.emptyState}>
-            No dishes match your search. Try a different dish name or category.
+            No dishes match your search. Try a different dish name, category or price.
           </p>
         ) : (
           <div style={styles.grid}>
