@@ -51,7 +51,7 @@ const styles = {
   footer: { padding: '1.5rem 2rem', textAlign: 'center', color: '#78716c', fontSize: '0.9rem' },
 }
 
-function DishCard({ dish, onAdd }) {
+function DishCard({ dish, onAdd, quantityInOrder = 0 }) {
   return (
     <article style={styles.card}>
       <h3 style={styles.cardTitle}>{dish.name}</h3>
@@ -61,7 +61,7 @@ function DishCard({ dish, onAdd }) {
         <span style={styles.tag}>{dish.category}</span>
       </div>
       <button type="button" style={{ ...styles.addButton, marginTop: '0.75rem' }} onClick={() => onAdd(dish)}>
-        Add to Order
+        {quantityInOrder > 0 ? `Add Another (${quantityInOrder} in order)` : 'Add to Order'}
       </button>
     </article>
   )
@@ -130,6 +130,12 @@ export default function App() {
     )
   }
 
+  const removeFromOrder = (id) => {
+    setOrder((current) => current.filter((item) => item.id !== id))
+  }
+
+  const quantityInOrder = (id) => order.find((item) => item.id === id)?.quantity || 0
+
   const orderLines = order
     .map((item) => ({ dish: dishes.find((dish) => dish.id === item.id), quantity: item.quantity }))
     .filter((line) => line.dish)
@@ -160,7 +166,7 @@ export default function App() {
         <h2 style={styles.sectionTitle}>Featured Dishes</h2>
         <div style={styles.grid}>
           {featuredDishes.map((dish) => (
-            <DishCard key={dish.id} dish={dish} onAdd={addToOrder} />
+            <DishCard key={dish.id} dish={dish} onAdd={addToOrder} quantityInOrder={quantityInOrder(dish.id)} />
           ))}
         </div>
       </section>
@@ -228,7 +234,7 @@ export default function App() {
         ) : (
           <div style={styles.grid}>
             {visibleDishes.map((dish) => (
-              <DishCard key={dish.id} dish={dish} onAdd={addToOrder} />
+              <DishCard key={dish.id} dish={dish} onAdd={addToOrder} quantityInOrder={quantityInOrder(dish.id)} />
             ))}
           </div>
         )}
@@ -252,6 +258,9 @@ export default function App() {
                   <button type="button" style={styles.qtyButton} onClick={() => changeQuantity(dish.id, 1)} aria-label={`Add one ${dish.name}`}>+</button>
                 </div>
                 <strong>${(dish.price * quantity).toFixed(2)}</strong>
+                <button type="button" style={styles.textButton} onClick={() => removeFromOrder(dish.id)} aria-label={`Remove ${dish.name} from order`}>
+                  Remove
+                </button>
               </div>
             ))}
             <div style={{ ...styles.orderRow, borderBottom: 'none' }}>
