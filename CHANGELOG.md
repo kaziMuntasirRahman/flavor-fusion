@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.0 — 2026-12-26
+
+### Added
+- Maximum-price filter on the menu (any price, up to $5, $10 or $15), a result count and a clear-filters button that resets search, category and price.
+- Dish cards now show how many of that dish are already in the order ("Add Another (n in order)"), and each order line has a Remove button.
+
 ## v0.2.0 — 2026-12-14
 
 ### Added
